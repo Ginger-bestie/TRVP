@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Техконтроль | Учёт испытаний оборудования</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="retro.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-text"><strong>ТЕХКОНТРОЛЬ</strong><small>Учёт и испытания оборудования</small></div>
+
+    </div>
+    <div class="ticker">
+      <span class="ticker-label">НОВОСТИ</span>
+      <div class="ticker-track">
+        <marquee direction="right" scrollamount="4" aria-hidden="true">★ Добро пожаловать на портал «Техконтроль»! &nbsp; • &nbsp; Не забудьте оформить протокол после испытания! &nbsp; ★</marquee>
+        <span class="ticker-static">Добро пожаловать! Не забудьте оформить протокол после испытания.</span>
+      </div>
+      <button id="motion-toggle" type="button" aria-pressed="false" title="Остановить бегущую строку и мигание">Ⅱ Пауза</button>
+    </div>
+  </header>
+  <div class="sidebar">
+    <nav aria-label="Разделы приложения">
+      <button class="nav-item active" data-page="equipment">Оборудование</button>
+      <button class="nav-item" data-page="protocols">Протоколы</button>
+      <button class="nav-item" data-page="employees">Сотрудники</button>
+      <button class="nav-item" data-page="test-types">Справочник тестов</button>
+      <button class="nav-item" data-page="reports">Отчёты</button>
+    </nav>
+  </div>
+  <div class="page-columns">
+    <aside class="promo-rail" aria-label="Реклама">
+      <div class="promo-caption">РЕКЛАМА</div>
+      <article class="promo promo-drill">
+        <span class="promo-ribbon"><blink>!!! СЕНСАЦИЯ !!!</blink></span>
+        <strong>СУПЕР<br>ДРЕЛЬ<br><em>3000</em></strong>
+        <span class="pixel-icon" aria-hidden="true">⚙</span>
+        <b>МОЩЬ В КАЖДОМ ОБОРОТЕ!</b>
+        <span class="promo-cta">СУПЕР ЦЕНА!</span>
+      </article>
+      <article class="promo promo-driver">
+        <span class="promo-ribbon">ВНИМАНИЕ!</span>
+        <strong>ВАШ СТАНОК<br>ТОРМОЗИТ?</strong>
+        <div class="progress-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <b>Драйвер-Плюс 2010</b>
+        <span class="promo-cta">МЕГА ОБНОВЛЕНИЕ</span>
+      </article>
+    </aside>
+    <main>
+    <header class="topbar"><div class="connection"><span id="connection-dot" class="dot"></span><span id="connection-text">Подключение к MySQL</span></div></header>
+    <section class="workspace" aria-live="polite">
+      <div class="page-heading"><div><div class="eyebrow" id="section-name" hidden>Реестр</div><h1 id="page-title">Оборудование</h1><p id="page-description" hidden>Просмотр и управление единицами оборудования</p></div><button id="add-button" class="primary">＋ Добавить оборудование</button></div>
+      <div id="feedback" role="status" hidden></div>
+      <section id="metrics" class="metrics" aria-label="Сводная информация"></section>
+      <section id="content" class="panel"><div class="loading">Загрузка данных…</div></section>
+    </section>
+    </main>
+    <aside class="promo-rail" aria-label="Реклама">
+      <div class="promo-caption">РЕКЛАМА</div>
+      <article class="promo promo-winner">
+        <span class="promo-ribbon"><blink>★ УРА! ★</blink></span>
+        <strong>ВЫ<br>ПОЛУЧИЛИ<br>БОНУС!</strong>
+        <span class="win-star" aria-hidden="true">★</span>
+        <b>ЦЕЛЫХ 0 МБ<br>ИНТЕРНЕТА!</b>
+        <span class="promo-cta">НЕВЕРОЯТНО!</span>
+      </article>
+      <article class="promo promo-catalog">
+        <span class="promo-ribbon">НОВИНКА 2010</span>
+        <strong>1000<br>КОТОВ</strong>
+        <span class="cd-icon" aria-hidden="true">CD</span>
+        <b>ОБОИ ДЛЯ XP<br>НА ОДНОМ CD!</b>
+        <span class="promo-cta">ХИТ СЕЗОНА</span>
+      </article>
+    </aside>
+  </div>
+  <footer class="site-footer"><span>© Техконтроль • ТРВП-010</span></footer>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="editor-form">
+      <header class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" type="button" aria-label="Закрыть">×</button></header>
+      <div id="dialog-fields" class="dialog-body"></div>
+      <div id="dialog-error" role="alert" hidden></div>
+      <footer class="dialog-footer"><button id="cancel-dialog" type="button" class="secondary">Отмена</button><button type="submit" class="primary" id="save-button">Сохранить</button></footer>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <header class="dialog-header"><h2 id="confirm-title">Удаление записи</h2></header>
+      <div class="dialog-body" id="confirm-text"></div>
+      <footer class="dialog-footer"><button class="secondary" value="cancel">Отмена</button><button class="danger" value="delete">Удалить</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
